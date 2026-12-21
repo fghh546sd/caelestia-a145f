@@ -16,6 +16,8 @@ jobs:
           gradle-version: '8.7'
       - name: Giải nén
         run: unzip -oq CaelestiaPC_v7_meme.zip -d src
+      - name: Đổi cổng
+        run: sed -i 's/127.0.0.1:5000/127.0.0.1:5290/' src/app/src/main/java/com/caelestia/a14/MemeView.kt
       - name: Build
         run: gradle -p src :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
